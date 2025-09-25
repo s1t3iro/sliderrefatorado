@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Slider Responsivo (Refatorado)</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <style>
+    :root { --slider-width: 90vw; max-width: 900px; }
+    body {
+      background: #1e1e1e;
+      color: #fff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      font-family: Arial, sans-serif;
+    }
+    .slider {
+      position: relative;
+      width: 90%;
+      max-width: 720px;
+      height: 360px;
+      overflow: hidden;
+      border-radius: 12px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+      background: #000;
+    }
+    .slides {
+      display: flex;
+      height: 100%;
+      transition: transform 0.5s ease-in-out;
+      will-change: transform;
+    }
+    .slides img {
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      flex-shrink: 0; /* evita encolher */
+    }
+    .btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(0,0,0,0.45);
+      color: white;
+      border: none;
+      font-size: 22px;
+      cursor: pointer;
+      padding: 12px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .prev { left: 12px; }
+    .next { right: 12px; }
+    .btn:focus { outline: 2px solid #fff; }
+  </style>
+</head>
+<body>
+  <div class="slider" id="slider">
+    <div class="slides" id="slides">
+      <!-- Substitua as imagens abaixo pelas suas -->
+      <img src="https://picsum.photos/id/1015/1200/800" alt="slide-1">
+      <img src="https://picsum.photos/id/1016/1200/800" alt="slide-2">
+      <img src="https://picsum.photos/id/1018/1200/800" alt="slide-3">
+    </div>
+
+    <button class="btn prev" aria-label="Anterior" onclick="mudarSlide(-1)">&lsaquo;</button>
+    <button class="btn next" aria-label="Próximo" onclick="mudarSlide(1)">&rsaquo;</button>
+  </div>
+
+  <script>
+    const slider = document.getElementById('slider');
+    const slides = document.getElementById('slides');
+    const imagens = slides.children;
+    let indice = 0;
+
+    // ajusta width do container de slides e de cada imagem
+    function ajustarLarguras() {
+      const largura = slider.clientWidth; // largura visível do slider
+      slides.style.width = `${largura * imagens.length}px`;
+      for (let i = 0; i < imagens.length; i++) {
+        imagens[i].style.width = `${largura}px`;
+      }
+      slides.style.transform = `translateX(${-indice * largura}px)`;
+    }
+
+    function mudarSlide(direcao) {
+      indice = (indice + direcao + imagens.length) % imagens.length;
+      const largura = slider.clientWidth;
+      slides.style.transform = `translateX(${-indice * largura}px)`;
+    }
+
+    // responsivo: atualiza após carregar imagens e ao redimensionar
+    window.addEventListener('load', ajustarLarguras);
+    window.addEventListener('resize', ajustarLarguras);
+  </script>
+</body>
+</html>
